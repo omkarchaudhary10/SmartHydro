@@ -106,6 +106,13 @@ body {
   background-size: 32px 32px;
 }
 
+[data-theme="light"] body {
+  background-color: #ffffff;
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+}
+
 .container {
   width: 100%;
   max-width: var(--max-width);
@@ -296,7 +303,11 @@ body {
 }
 
 .section-alt {
-  background-color: rgba(8, 8, 10, 0.72);
+  background-color: transparent !important;
+}
+
+[data-theme="light"] .section-alt {
+  background-color: transparent !important;
 }
 
 .section-header {
@@ -2528,7 +2539,7 @@ body {
     </section>
 
     <!-- SEC 02: WORKING PRINCIPLE -->
-    <section id="principles" class="section section-alt">
+    <section id="principles" class="section">
       <div class="container">
         <div class="section-header">
           <span class="section-num">SECTION 02</span>
@@ -2832,7 +2843,7 @@ body {
     </section>
 
     <!-- SEC 04: FABRICATION JOURNEY (With Real Workshop Photos) -->
-    <section id="journey" class="section section-alt">
+    <section id="journey" class="section">
       <div class="container">
         <div class="section-header">
           <span class="section-num">SECTION 04</span>
@@ -3166,7 +3177,7 @@ body {
     </section>
 
     <!-- SEC 06: 3D PRINTING & RAPID PROTOTYPING (3D Work) -->
-    <section id="3d-work" class="section section-alt">
+    <section id="3d-work" class="section">
       <div class="container">
         <div class="section-header">
           <span class="section-num">SECTION 06</span>
@@ -3374,7 +3385,7 @@ body {
     </section>
 
     <!-- SEC 08: UNIFIED GALLERY (All Workshop Photos, SolidWorks CAD, 3D Work & Laser Cutting) -->
-    <section id="gallery" class="section section-alt">
+    <section id="gallery" class="section">
       <div class="container">
         <div class="section-header">
           <span class="section-num">SECTION 08</span>
