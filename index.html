@@ -2118,6 +2118,203 @@ body {
   }
 }
 
+/* ==========================================================================
+   PROJECT COSTING & BILL OF MATERIALS (BOM) SECTION
+   ========================================================================== */
+.costing-bill-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  margin-bottom: 2rem;
+  transition: var(--transition);
+}
+
+.costing-bill-card:hover {
+  border-color: var(--water);
+}
+
+.costing-total-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  border-radius: var(--radius-md);
+  padding: 0.5rem 1rem;
+  box-shadow: 0 4px 15px rgba(34, 197, 94, 0.15);
+}
+
+.costing-total-badge .total-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--plant);
+  text-transform: uppercase;
+}
+
+.costing-total-badge .total-amount {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #4ade80;
+  line-height: 1.2;
+}
+
+.costing-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 1.25rem 0 1.5rem 0;
+}
+
+.costing-kpi-item {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: var(--transition);
+}
+
+.costing-kpi-item:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+.kpi-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.kpi-val {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-bright);
+}
+
+.kpi-sub {
+  font-size: 0.72rem;
+  color: var(--water);
+}
+
+/* Costing Table */
+.costing-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  margin-top: 1rem;
+}
+
+.costing-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.costing-table th {
+  background: rgba(8, 8, 10, 0.85);
+  color: var(--water);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--line-strong);
+  white-space: nowrap;
+}
+
+.costing-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+}
+
+.costing-table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.costing-table .col-sr {
+  width: 45px;
+  text-align: center;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+.costing-table .col-num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.costing-table .costing-cat-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: 9999px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  color: var(--water);
+  white-space: nowrap;
+}
+
+.costing-table-tfoot td {
+  background: rgba(34, 197, 94, 0.08);
+  border-top: 2px solid rgba(34, 197, 94, 0.4);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #4ade80;
+  padding: 1rem;
+}
+
+.costing-footer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media (max-width: 900px) {
+  .costing-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .costing-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .costing-total-badge {
+    align-items: flex-start;
+    margin-top: 0.5rem;
+  }
+}
+
+
 
 
 </style>
@@ -2728,8 +2925,8 @@ body {
       <div class="container">
         <div class="section-header">
           <span class="section-num">SECTION 05</span>
-          <h2 class="section-title">SolidWorks 3D Model Video &amp; Mechanical Architecture</h2>
-          <p class="section-desc">Interactive 3D model video and verified SolidWorks assembly (Assem_final.SLDASM). Experience the 360° cinematic orbit, live water circulation, and mechanical architecture.</p>
+          <h2 class="section-title">SolidWorks 3D Model Video, Project Costing &amp; Demonstration</h2>
+          <p class="section-desc">Interactive 3D model simulation, verified SolidWorks assembly (Assem_final.SLDASM), itemized Bill of Materials (Total Cost: ₹5,900), and physical prototype demonstration video.</p>
         </div>
 
         <!-- Dedicated SolidWorks 3D Model Video & CAD Showcase Card -->
@@ -2800,6 +2997,184 @@ body {
             </button>
           </div>
 
+        </div>
+
+        <!-- Project Costing & Bill of Materials (BOM) Section -->
+        <div id="costing" class="card costing-bill-card mb-lg">
+          <div class="card-header-row">
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; flex-wrap: wrap;">
+                <span class="badge badge-accent">💰 BILL OF MATERIALS &amp; EXPENDITURE</span>
+                <span class="badge" style="background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3);">TOTAL COST REQUIRED: ₹5,900</span>
+              </div>
+              <h3 class="card-title text-water">SmartHydro Project Costing &amp; Itemized Bill of Materials</h3>
+              <p class="text-sm text-muted">Comprehensive cost analysis and verified procurement bill for the IoT-based smart hydroponic farming system (Group 18 · Sanjivani University).</p>
+            </div>
+            <div class="costing-total-badge">
+              <span class="total-label">Total Cost Required</span>
+              <span class="total-amount">₹5,900</span>
+            </div>
+          </div>
+
+          <div class="costing-kpi-grid">
+            <div class="costing-kpi-item">
+              <span class="kpi-title">Mechanical &amp; Stand Frame</span>
+              <span class="kpi-val text-water">₹2,650</span>
+              <span class="kpi-sub">44.9% · MS Frame &amp; PVC Channels</span>
+            </div>
+            <div class="costing-kpi-item">
+              <span class="kpi-title">IoT Electronics &amp; Sensors</span>
+              <span class="kpi-val text-plant">₹1,100</span>
+              <span class="kpi-sub">18.6% · ESP32 &amp; Sensor Array</span>
+            </div>
+            <div class="costing-kpi-item">
+              <span class="kpi-title">Hydraulics &amp; Reservoir</span>
+              <span class="kpi-val text-water">₹800</span>
+              <span class="kpi-sub">13.6% · 18W Pump &amp; 20L Bucket</span>
+            </div>
+            <div class="costing-kpi-item">
+              <span class="kpi-title">Enclosure, Power &amp; Media</span>
+              <span class="kpi-val text-accent">₹1,350</span>
+              <span class="kpi-sub">22.9% · Laser Box, Pots &amp; Wires</span>
+            </div>
+          </div>
+
+          <div class="costing-table-wrapper">
+            <table class="costing-table">
+              <thead>
+                <tr>
+                  <th class="col-sr">#</th>
+                  <th>Component / Item Description</th>
+                  <th>Engineering Specification</th>
+                  <th>Category</th>
+                  <th class="col-num">Qty</th>
+                  <th class="col-num">Unit Cost</th>
+                  <th class="col-num">Total Cost</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-sr">01</td>
+                  <td><strong>Mild Steel (MS) Square Pipe Stand Frame</strong></td>
+                  <td>4 &times; 4 &times; 2 ft welded rectangular frame, cut on chop saw, ground, polished &amp; protective spray painted</td>
+                  <td><span class="costing-cat-badge">Mechanical</span></td>
+                  <td class="col-num">1 Set</td>
+                  <td class="col-num">₹1,650</td>
+                  <td class="col-num"><strong>₹1,650</strong></td>
+                </tr>
+                <tr>
+                  <td class="col-sr">02</td>
+                  <td><strong>Rigid PVC Growth Channel Pipes (3-Inch)</strong></td>
+                  <td>Four 3.5 ft horizontal pipes with 20 CNC net cup apertures (5/pipe), end caps &amp; brackets</td>
+                  <td><span class="costing-cat-badge">Hydraulics</span></td>
+                  <td class="col-num">4 Nos</td>
+                  <td class="col-num">₹250</td>
+                  <td class="col-num"><strong>₹1,000</strong></td>
+                </tr>
+                <tr>
+                  <td class="col-sr">03</td>
+                  <td><strong>Submersible Water Circulation Pump</strong></td>
+                  <td>18W, 1000 L/H, 1.8m maximum head, waterproof IPX8 with flexible vinyl delivery tubing</td>
+                  <td><span class="costing-cat-badge">Hydraulics</span></td>
+                  <td class="col-num">1 Unit</td>
+                  <td class="col-num">₹500</td>
+                  <td class="col-num"><strong>₹500</strong></td>
+                </tr>
+                <tr>
+                  <td class="col-sr">04</td>
+                  <td><strong>Nutrient Solution Reservoir Bucket</strong></td>
+                  <td>20 Litre heavy-duty HDPE bucket with fitted lid, pump grommet &amp; gravity drain return port</td>
+                  <td><span class="costing-cat-badge">Hydraulics</span></td>
+                  <td class="col-num">1 No</td>
+                  <td class="col-num">₹300</td>
+                  <td class="col-num"><strong>₹300</strong></td>
+                </tr>
+                <tr>
+                  <td class="col-sr">05</td>
+                  <td><strong>ESP32 NodeMCU Development Board</strong></td>
+                  <td>38-Pin ESP-WROOM-32 microcontroller, Dual-Core 240MHz, Wi-Fi 802.11 b/g/n + BLE 4.2</td>
+                  <td><span class="costing-cat-badge">IoT Core</span></td>
+                  <td class="col-num">1 Unit</td>
+                  <td class="col-num">₹450</td>
+                  <td class="col-num"><strong>₹450</strong></td>
+                </tr>
+                <tr>
+                  <td class="col-sr">06</td>
+                  <td><strong>Soil &amp; Root-Zone Moisture Sensor</strong></td>
+                  <td>Corrosion-resistant probe with LM393 dual voltage comparator board &amp; digital/analog outputs</td>
+                  <td><span class="costing-cat-badge">Sensors</span></td>
+                  <td class="col-num">1 Set</td>
+                  <td class="col-num">₹180</td>
+                  <td class="col-num"><strong>₹180</strong></td>
+                </tr>
+                <tr>
+                  <td class="col-sr">07</td>
+                  <td><strong>Waterproof Temperature Probe (DS18B20)</strong></td>
+                  <td>Dallas 1-Wire digital thermal sensor with stainless steel waterproof probe &amp; 1m cable</td>
+                  <td><span class="costing-cat-badge">Sensors</span></td>
+                  <td class="col-num">1 Unit</td>
+                  <td class="col-num">₹200</td>
+                  <td class="col-num"><strong>₹200</strong></td>
+                </tr>
+                <tr>
+                  <td class="col-sr">08</td>
+                  <td><strong>Water Level &amp; Depth Sensor (HW-038)</strong></td>
+                  <td>Parallel conductive trace droplet and liquid level detection board with power indicator LED</td>
+                  <td><span class="costing-cat-badge">Sensors</span></td>
+                  <td class="col-num">1 Unit</td>
+                  <td class="col-num">₹140</td>
+                  <td class="col-num"><strong>₹140</strong></td>
+                </tr>
+                <tr>
+                  <td class="col-sr">09</td>
+                  <td><strong>Single-Channel 5V Relay Module</strong></td>
+                  <td>JQC-3F-05VDC-C with optocoupler high-voltage isolation, status LED &amp; 3-way screw terminals</td>
+                  <td><span class="costing-cat-badge">Control</span></td>
+                  <td class="col-num">1 Unit</td>
+                  <td class="col-num">₹130</td>
+                  <td class="col-num"><strong>₹130</strong></td>
+                </tr>
+                <tr>
+                  <td class="col-sr">10</td>
+                  <td><strong>Hydroponic Net Pots &amp; Clay Pebbles Media</strong></td>
+                  <td>2-inch heavy-duty slotted net cups (20 pcs) + 1 kg expanded clay balls growing substrate</td>
+                  <td><span class="costing-cat-badge">Agriculture</span></td>
+                  <td class="col-num">20 Pcs</td>
+                  <td class="col-num">₹17.50</td>
+                  <td class="col-num"><strong>₹350</strong></td>
+                </tr>
+                <tr>
+                  <td class="col-sr">11</td>
+                  <td><strong>Laser-Cut Acrylic Electronics Enclosure</strong></td>
+                  <td>180 &times; 70 &times; 105 mm acrylic housing with interlocking finger joints, ventilation slots &amp; cable pass-throughs</td>
+                  <td><span class="costing-cat-badge">Enclosure</span></td>
+                  <td class="col-num">1 Box</td>
+                  <td class="col-num">₹550</td>
+                  <td class="col-num"><strong>₹550</strong></td>
+                </tr>
+                <tr>
+                  <td class="col-sr">12</td>
+                  <td><strong>Power Supply, Breadboard &amp; DuPont Wiring</strong></td>
+                  <td>830-point breadboard, 5V/2A regulated DC power adapter, 2xAA battery holder &amp; 40-pin jumper cables</td>
+                  <td><span class="costing-cat-badge">Electrical</span></td>
+                  <td class="col-num">1 Lot</td>
+                  <td class="col-num">₹450</td>
+                  <td class="col-num"><strong>₹450</strong></td>
+                </tr>
+              </tbody>
+              <tfoot class="costing-table-tfoot">
+                <tr>
+                  <td colspan="6" style="text-align: right;"><strong>Total Project Expenditure Required:</strong></td>
+                  <td class="col-num" style="font-size: 1.15rem;"><strong>₹5,900</strong></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div class="costing-footer-meta">
+            <span>🏛️ Verified Bill of Materials · Department of Mechanical Engineering · Sanjivani University</span>
+            <span>Total Capital Expenditure: <strong>₹5,900 INR</strong> (Group 18)</span>
+          </div>
         </div>
 
         <!-- Physical Prototype Live Video Demonstration Showcase Card -->
