@@ -3504,14 +3504,14 @@ body {
           </div>
         </div>
 
-        <!-- Collapsible Multi-Category Gallery Toggle -->
-        <div class="text-center mt-xl mb-lg">
-          <button id="btnToggleArchiveGrid" class="btn btn-secondary" type="button">
-            ⊞ View Complete Multi-Category Archive (CAD, 3D Print, Laser, Sensors)
-          </button>
+        <!-- Complete Multi-Category Media Archive (Continuously Open) -->
+        <div class="text-center mt-2xl mb-lg">
+          <span class="badge badge-accent" style="font-size: 0.8rem; letter-spacing: 0.05em; padding: 0.35rem 0.85rem;">COMPLETE MEDIA REPOSITORY</span>
+          <h3 class="mt-sm mb-xs" style="font-size: 1.35rem; font-weight: 700; color: var(--color-primary);">Multi-Category Engineering &amp; Build Archive</h3>
+          <p class="text-muted text-sm">Explore all 55 workshop fabrication, SolidWorks CAD, 3D printing, laser cutting, and sensor components</p>
         </div>
 
-        <div id="fullGalleryArchiveWrapper" style="display: none; margin-top: 1.5rem;">
+        <div id="fullGalleryArchiveWrapper" style="display: block; margin-top: 1rem;">
         <!-- Filter Bar -->
         <div class="gallery-filter-bar">
           <button class="filter-btn active" data-filter="all">All Media (55)</button>
@@ -4595,6 +4595,10 @@ function initWorkshop3DCarousel() {
       isAutoSpinning = !isAutoSpinning;
       btnSpinToggle.textContent = isAutoSpinning ? '⏸ Pause Spin' : '▶ Resume Spin';
     });
+  }
+
+  if (fullArchiveWrapper) {
+    fullArchiveWrapper.style.display = 'block';
   }
 
   if (btnToggleArchive && fullArchiveWrapper) {
