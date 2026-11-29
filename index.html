@@ -2383,6 +2383,211 @@ body {
   }
 }
 
+/* ==========================================================================
+   SEC 10: PROJECT MENTORSHIP & STUDENT TEAM SHOWCASE
+   ========================================================================== */
+.mentorship-team-section {
+  padding: 4.5rem 0 5rem 0;
+}
+
+.team-section-header {
+  margin-bottom: 1.5rem;
+}
+
+.team-section-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--text-bright);
+  letter-spacing: -0.01em;
+}
+
+/* Guide Card */
+.guide-mentor-card {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 2rem 2.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  transition: var(--transition);
+}
+
+[data-theme="light"] .guide-mentor-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+.guide-avatar-wrapper {
+  flex-shrink: 0;
+  position: relative;
+}
+
+.guide-avatar-img {
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  border: 3.5px solid #2563eb;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.guide-info {
+  flex: 1;
+}
+
+.guide-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-bright);
+  margin-bottom: 0.3rem;
+}
+
+.guide-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #2563eb;
+  margin-bottom: 0.2rem;
+}
+
+[data-theme="dark"] .guide-title {
+  color: #60a5fa;
+}
+
+.guide-institution {
+  font-size: 0.825rem;
+  color: var(--muted);
+  margin-bottom: 0.9rem;
+}
+
+.guide-quote-box {
+  border-left: 3.5px solid #2563eb;
+  padding-left: 1.15rem;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.55;
+  background: rgba(37, 99, 235, 0.04);
+  border-radius: 0 6px 6px 0;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+  padding-right: 0.85rem;
+}
+
+[data-theme="dark"] .guide-quote-box {
+  background: rgba(37, 99, 235, 0.08);
+  border-left-color: #3b82f6;
+}
+
+/* Student Team Grid */
+.student-team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.35rem;
+  margin-top: 1.5rem;
+}
+
+.student-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 2rem 1.25rem 1.75rem 1.25rem;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+[data-theme="light"] .student-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.student-card:hover {
+  transform: translateY(-5px);
+  border-color: #2563eb;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12);
+}
+
+.student-avatar-frame {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.student-avatar-svg {
+  display: block;
+}
+
+.student-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-bright);
+  margin-bottom: 0.35rem;
+}
+
+.student-prn {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #2563eb;
+  margin-bottom: 0.65rem;
+}
+
+[data-theme="dark"] .student-prn {
+  color: #60a5fa;
+}
+
+.student-role {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+
+.student-dept {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .student-team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .guide-mentor-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.25rem;
+  }
+  .guide-quote-box {
+    border-left: none;
+    border-top: 3.5px solid #2563eb;
+    padding-left: 0.5rem;
+    padding-top: 0.75rem;
+    border-radius: 0 0 6px 6px;
+  }
+}
+
+@media (max-width: 580px) {
+  .student-team-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 
 
 
@@ -2423,6 +2628,7 @@ body {
         <a href="#laser-work" class="nav-link">7. Laser Cutting</a>
         <a href="#gallery" class="nav-link">8. Unified Gallery</a>
         <a href="#downloads" class="nav-link">9. CAD Downloads</a>
+        <a href="#team" class="nav-link">10. Mentorship &amp; Team</a>
       </nav>
 
       <div class="header-actions">
@@ -4281,6 +4487,123 @@ body {
             </a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- SEC 10: PROJECT MENTORSHIP & TEAM -->
+    <section id="team" class="section mentorship-team-section">
+      <div class="container">
+        
+        <!-- Project Guide Header & Card -->
+        <div class="team-section-header">
+          <span class="badge badge-accent mb-xs">FACULTY MENTORSHIP</span>
+          <h2>Project Guide</h2>
+        </div>
+
+        <div class="guide-mentor-card">
+          <div class="guide-avatar-wrapper">
+            <img src="data:image/jpeg;base64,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" alt="Dr. Kiran Wakchaure Sir" class="guide-avatar-img">
+          </div>
+          <div class="guide-info">
+            <h3 class="guide-name">Dr. Kiran Wakchaure Sir</h3>
+            <p class="guide-title">Project Guide &amp; Faculty Mentor &middot; Department of Mechanical Engineering</p>
+            <p class="guide-institution">Sanjivani University, Kopargaon, Maharashtra, India</p>
+            <div class="guide-quote-box">
+              &ldquo;Empowering engineering students to bridge theoretical mechanics, sustainable agriculture, and IoT automation into functional, impactful engineering innovations.&rdquo;
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Project Team Header & Grid -->
+        <div class="team-section-header mt-2xl">
+          <span class="badge badge-accent mb-xs">ENGINEERING COHORT</span>
+          <h2>Student Project Team (Group 18)</h2>
+        </div>
+
+        <div class="student-team-grid">
+          
+          <!-- Student 1: Omkar Chaudhary -->
+          <div class="student-card">
+            <div class="student-avatar-frame">
+              <svg viewBox="0 0 80 80" width="80" height="80" class="student-avatar-svg">
+                <defs><clipPath id="avatarClip1"><circle cx="40" cy="40" r="37.5"/></clipPath></defs>
+                <circle cx="40" cy="40" r="38.5" fill="#f1f5f9" stroke="#2563eb" stroke-width="2.5"/>
+                <g clip-path="url(#avatarClip1)">
+                  <circle cx="40" cy="31" r="13" fill="#475569"/>
+                  <path d="M15 72 C15 54 26 48 40 48 C54 48 65 54 65 72 Z" fill="#1e293b"/>
+                  <polygon points="40,59 33,48 47,48" fill="#ffffff"/>
+                  <polygon points="38.5,50 41.5,50 42,64 40,67 38,64" fill="#2563eb"/>
+                </g>
+              </svg>
+            </div>
+            <h4 class="student-name">Omkar Chaudhary</h4>
+            <div class="student-prn">PRN: Group 18 (2126UMEM1018)</div>
+            <div class="student-role">Lead Developer &amp; IoT Automation</div>
+            <div class="student-dept">FY B.Tech Mechanical Engineering</div>
+          </div>
+
+          <!-- Student 2: Sarthak Boste -->
+          <div class="student-card">
+            <div class="student-avatar-frame">
+              <svg viewBox="0 0 80 80" width="80" height="80" class="student-avatar-svg">
+                <defs><clipPath id="avatarClip2"><circle cx="40" cy="40" r="37.5"/></clipPath></defs>
+                <circle cx="40" cy="40" r="38.5" fill="#f1f5f9" stroke="#2563eb" stroke-width="2.5"/>
+                <g clip-path="url(#avatarClip2)">
+                  <circle cx="40" cy="31" r="13" fill="#475569"/>
+                  <path d="M15 72 C15 54 26 48 40 48 C54 48 65 54 65 72 Z" fill="#1e293b"/>
+                  <polygon points="40,59 33,48 47,48" fill="#ffffff"/>
+                  <polygon points="38.5,50 41.5,50 42,64 40,67 38,64" fill="#2563eb"/>
+                </g>
+              </svg>
+            </div>
+            <h4 class="student-name">Sarthak Boste</h4>
+            <div class="student-prn">PRN: Group 18 (2126UMEM1019)</div>
+            <div class="student-role">SolidWorks CAD &amp; 3D Modeling</div>
+            <div class="student-dept">FY B.Tech Mechanical Engineering</div>
+          </div>
+
+          <!-- Student 3: Darshan Mahajan -->
+          <div class="student-card">
+            <div class="student-avatar-frame">
+              <svg viewBox="0 0 80 80" width="80" height="80" class="student-avatar-svg">
+                <defs><clipPath id="avatarClip3"><circle cx="40" cy="40" r="37.5"/></clipPath></defs>
+                <circle cx="40" cy="40" r="38.5" fill="#f1f5f9" stroke="#2563eb" stroke-width="2.5"/>
+                <g clip-path="url(#avatarClip3)">
+                  <circle cx="40" cy="31" r="13" fill="#475569"/>
+                  <path d="M15 72 C15 54 26 48 40 48 C54 48 65 54 65 72 Z" fill="#1e293b"/>
+                  <polygon points="40,59 33,48 47,48" fill="#ffffff"/>
+                  <polygon points="38.5,50 41.5,50 42,64 40,67 38,64" fill="#2563eb"/>
+                </g>
+              </svg>
+            </div>
+            <h4 class="student-name">Darshan Mahajan</h4>
+            <div class="student-prn">PRN: Group 18 (2126UMEM1020)</div>
+            <div class="student-role">Hardware Procurement &amp; Fabrication</div>
+            <div class="student-dept">FY B.Tech Mechanical Engineering</div>
+          </div>
+
+          <!-- Student 4: Rushikesh Sonawane -->
+          <div class="student-card">
+            <div class="student-avatar-frame">
+              <svg viewBox="0 0 80 80" width="80" height="80" class="student-avatar-svg">
+                <defs><clipPath id="avatarClip4"><circle cx="40" cy="40" r="37.5"/></clipPath></defs>
+                <circle cx="40" cy="40" r="38.5" fill="#f1f5f9" stroke="#2563eb" stroke-width="2.5"/>
+                <g clip-path="url(#avatarClip4)">
+                  <circle cx="40" cy="31" r="13" fill="#475569"/>
+                  <path d="M15 72 C15 54 26 48 40 48 C54 48 65 54 65 72 Z" fill="#1e293b"/>
+                  <polygon points="40,59 33,48 47,48" fill="#ffffff"/>
+                  <polygon points="38.5,50 41.5,50 42,64 40,67 38,64" fill="#2563eb"/>
+                </g>
+              </svg>
+            </div>
+            <h4 class="student-name">Rushikesh Sonawane</h4>
+            <div class="student-prn">PRN: Group 18 (2126UMEM1021)</div>
+            <div class="student-role">Testing &amp; Hardware Assembly</div>
+            <div class="student-dept">FY B.Tech Mechanical Engineering</div>
+          </div>
+
+        </div>
+
       </div>
     </section>
 
