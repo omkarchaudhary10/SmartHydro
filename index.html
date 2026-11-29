@@ -338,10 +338,14 @@ body {
 }
 
 .hero-container {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 2.5rem;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  max-width: 100%;
+}
+
+.hero-header-block {
+  width: 100%;
 }
 
 .tag-row {
@@ -359,6 +363,7 @@ body {
   letter-spacing: -0.02em;
   color: var(--text-bright);
   margin-bottom: 1.15rem;
+  max-width: 950px;
 }
 
 .hero-subtitle {
@@ -366,6 +371,7 @@ body {
   line-height: 1.6;
   color: var(--muted);
   margin-bottom: 1.75rem;
+  max-width: 880px;
 }
 
 .hero-actions {
@@ -484,18 +490,22 @@ body {
 
 /* Team Card (Numbered 1 2 3 4 without fake titles) */
 .team-card {
-  padding: 1.25rem;
+  padding: 1.35rem 1.5rem;
   background: var(--surface);
   border: 1px solid var(--line);
-  margin-bottom: 1rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 0;
+  width: 100%;
 }
 
 .team-header-row {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
   border-bottom: 1px solid var(--line);
-  padding-bottom: 0.4rem;
+  padding-bottom: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .meta-label {
@@ -503,34 +513,81 @@ body {
   font-size: 0.72rem;
   color: var(--muted);
   text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .team-ordered-list {
   padding-left: 1.5rem;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.4rem 1.5rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem 1.5rem;
+  margin: 0;
 }
 
 .team-ordered-list li {
-  font-size: 0.925rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--text-bright);
 }
 
-/* Problem & Solution Card (Separate Box) */
+@media (max-width: 900px) {
+  .team-ordered-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .team-ordered-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Problem & Solution Card (Balanced 2-Column Ratio) */
 .problem-solution-card {
-  padding: 1.25rem;
+  padding: 1.5rem;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
+  width: 100%;
+}
+
+.problem-solution-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.problem-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.solution-col {
+  display: flex;
+  flex-direction: column;
+  padding-left: 2rem;
+  border-left: 1px dashed var(--line-strong);
+}
+
+@media (max-width: 900px) {
+  .problem-solution-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .solution-col {
+    padding-left: 0;
+    padding-top: 1.25rem;
+    border-left: none;
+    border-top: 1px dashed var(--line-strong);
+  }
 }
 
 .problem-statement-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
@@ -560,24 +617,24 @@ body {
 }
 
 .problem-statement-desc {
-  font-size: 0.885rem;
-  line-height: 1.6;
+  font-size: 0.92rem;
+  line-height: 1.65;
   color: var(--text);
   margin: 0;
 }
 
 /* Team Proposed Solution */
 .team-solution-statement {
-  margin-top: 0.85rem;
-  padding-top: 0.75rem;
-  border-top: 1px dashed var(--line-strong);
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
 }
 
 .solution-statement-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
@@ -611,13 +668,14 @@ body {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.5rem;
 }
 
 .solution-points-list li {
-  font-size: 0.865rem;
-  line-height: 1.5;
+  font-size: 0.885rem;
+  line-height: 1.55;
   color: var(--text);
+}
 }
 
 /* Hero CAD Showcase Viewport */
@@ -2379,7 +2437,7 @@ body {
       <div class="container">
         
         <div class="hero-container">
-          <div class="hero-text">
+          <div class="hero-header-block">
             <div class="tag-row">
               <span class="badge badge-accent">GROUP 18 · SANJIVANI UNIVERSITY</span>
               <span class="badge badge-green">PROTOTYPE BUILT</span>
@@ -2393,35 +2451,41 @@ body {
 
             <div class="hero-actions">
               <a href="#journey" class="btn btn-primary">See Workshop Build &darr;</a>
-              <a href="#cad-model" class="btn btn-secondary">View SolidWorks CAD &darr;</a>
+              <a href="#cad-model" class="btn btn-secondary">View SolidWorks CAD &amp; 3D Video &darr;</a>
             </div>
+          </div>
 
-            <!-- Separate Box 1: Team & Group Details Card -->
-            <div class="card team-card">
-              <div class="team-header-row">
-                <span class="meta-label">PROJECT TEAM (GROUP 18)</span>
-                <span class="meta-label">GUIDE: DR. KIRAN WAKCHAURE</span>
-              </div>
-              <ol class="team-ordered-list">
-                <li>Omkar Chaudhary</li>
-                <li>Sarthak Boste</li>
-                <li>Darshan Mahajan</li>
-                <li>Rushikesh Sonawane</li>
-              </ol>
+          <!-- Separate Box 1: Team & Group Details Card (4 Columns on Desktop) -->
+          <div class="card team-card">
+            <div class="team-header-row">
+              <span class="meta-label">PROJECT TEAM (GROUP 18)</span>
+              <span class="meta-label">GUIDE: DR. KIRAN WAKCHAURE</span>
             </div>
+            <ol class="team-ordered-list">
+              <li>Omkar Chaudhary</li>
+              <li>Sarthak Boste</li>
+              <li>Darshan Mahajan</li>
+              <li>Rushikesh Sonawane</li>
+            </ol>
+          </div>
 
-            <!-- Separate Box 2: Problem Statement & Proposed Solution Card -->
-            <div class="card problem-solution-card">
-              <div class="problem-statement-header">
-                <span class="problem-badge"><span class="badge-dot"></span> PROBLEM STATEMENT</span>
-                <span class="meta-label">WATER CONSERVATION &amp; REUSE</span>
+          <!-- Separate Box 2: Problem Statement & Proposed Solution Card (Balanced 2-Column Ratio) -->
+          <div class="card problem-solution-card">
+            <div class="problem-solution-grid">
+              
+              <!-- Column 1: Problem Statement -->
+              <div class="problem-col">
+                <div class="problem-statement-header">
+                  <span class="problem-badge"><span class="badge-dot"></span> PROBLEM STATEMENT</span>
+                  <span class="meta-label">WATER CONSERVATION &amp; REUSE</span>
+                </div>
+                <p class="problem-statement-desc">
+                  A significant amount of RO reject water generated in offices, colleges, and institutions is wasted every day. This creates an opportunity to reuse water resources through a smart hydroponic farming system that promotes water conservation and sustainable agriculture by utilizing suitable treated water for plant cultivation.
+                </p>
               </div>
-              <p class="problem-statement-desc">
-                A significant amount of RO reject water generated in offices, colleges, and institutions is wasted every day. This creates an opportunity to reuse water resources through a smart hydroponic farming system that promotes water conservation and sustainable agriculture by utilizing suitable treated water for plant cultivation.
-              </p>
 
-              <!-- Proposed Solution Points -->
-              <div class="team-solution-statement">
+              <!-- Column 2: Proposed Solution -->
+              <div class="solution-col">
                 <div class="solution-statement-header">
                   <span class="solution-badge"><span class="badge-dot-green"></span> PROPOSED SOLUTION</span>
                   <span class="meta-label">OBJECTIVES &amp; APPROACH</span>
@@ -2432,21 +2496,7 @@ body {
                   <li>To develop a soil-less hydroponic farming system using four horizontal PVC pipes.</li>
                 </ul>
               </div>
-            </div>
-          </div>
 
-          <!-- Hero SolidWorks Master Assembly Card (Compact & Balanced) -->
-          <div class="hero-visual">
-            <div class="hero-cad-preview-card" onclick="openLightbox('assets/images/cad_assem_final_elevation.jpg', 'SolidWorks Master Assembly (Assem_final.SLDASM)')">
-              <div class="cad-badge-top">
-                <span class="pulse-dot"></span> SOLIDWORKS CAD · Assem_final.SLDASM
-              </div>
-              <img src="assets/images/cad_assem_final_elevation.jpg" alt="SolidWorks Master Assembly Front Elevation" class="hero-cad-preview-img">
-              <div class="hero-cad-overlay-action">
-                <a href="#cad-model" class="btn-watch-3d-video" onclick="event.stopPropagation();">
-                  🎥 Watch Interactive 3D Model Video &darr;
-                </a>
-              </div>
             </div>
           </div>
         </div>
