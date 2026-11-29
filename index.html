@@ -3207,12 +3207,12 @@ body {
         <div id="fullGalleryArchiveWrapper" style="display: none; margin-top: 1.5rem;">
         <!-- Filter Bar -->
         <div class="gallery-filter-bar">
-          <button class="filter-btn active" data-filter="all">All Media (50)</button>
+          <button class="filter-btn active" data-filter="all">All Media (55)</button>
           <button class="filter-btn" data-filter="workshop">Workshop Build (10)</button>
-          <button class="filter-btn" data-filter="cad">SolidWorks CAD (18)</button>
+          <button class="filter-btn" data-filter="cad">SolidWorks CAD (23)</button>
           <button class="filter-btn" data-filter="3dwork">3D Printing Work (7)</button>
-          <button class="filter-btn" data-filter="laser">Laser Cutting (9)</button>
-          <button class="filter-btn" data-filter="electronics">IoT Hardware &amp; Sensors (6)</button>
+          <button class="filter-btn" data-filter="laser">Laser Cutting (10)</button>
+          <button class="filter-btn" data-filter="electronics">IoT Hardware &amp; Sensors (10)</button>
         </div>
 
         <!-- Unified Gallery Grid -->
@@ -3441,6 +3441,46 @@ body {
             <div class="gallery-overlay">
               <span class="gallery-tag">SOLIDWORKS CAD</span>
               <h4>Sensor DuPont Wiring Harness</h4>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="cad laser" onclick="openLightbox('assets/images/cad_laser_cut_box_180x70x105.jpg', 'SolidWorks 3D Part Model of Laser Cut Box (180x70x105 mm) with Interlocking Finger Joints and Notch Arrays')">
+            <img src="assets/images/cad_laser_cut_box_180x70x105.jpg" alt="SolidWorks Laser Cut Box 180x70x105" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-tag">SOLIDWORKS CAD · LASER</span>
+              <h4>Laser Cut Box 180x70x105</h4>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="cad electronics" onclick="openLightbox('assets/images/cad_830_point_breadboard.jpg', 'SolidWorks 3D CAD Model of 830-Point Solderless Breadboard with Power Rails and Terminal Banks')">
+            <img src="assets/images/cad_830_point_breadboard.jpg" alt="SolidWorks 830-Point Breadboard" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-tag">SOLIDWORKS CAD · ELECTRONICS</span>
+              <h4>830-Point Solderless Breadboard</h4>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="cad electronics" onclick="openLightbox('assets/images/cad_single_channel_5v_relay_module.jpg', 'SolidWorks Detailed 3D Model of Single-Channel 5V Relay Module (JQC3F-5VDC-C) with Terminal Block and Indicator LEDs')">
+            <img src="assets/images/cad_single_channel_5v_relay_module.jpg" alt="SolidWorks Single-Channel 5V Relay Module" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-tag">SOLIDWORKS CAD · ELECTRONICS</span>
+              <h4>Single-Channel 5V Relay Module</h4>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="cad electronics" onclick="openLightbox('assets/images/cad_double_aa_battery_holder.jpg', 'SolidWorks 3D CAD Model of Double AA Battery Holder with Contact Springs, Wire Leads, and Mounting Holes')">
+            <img src="assets/images/cad_double_aa_battery_holder.jpg" alt="SolidWorks Double AA Battery Holder" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-tag">SOLIDWORKS CAD · ELECTRONICS</span>
+              <h4>Double AA Battery Holder</h4>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="cad electronics" onclick="openLightbox('assets/images/cad_iduino_water_level_sensor.jpg', 'SolidWorks 3D CAD Model of IDUINO Water Level Depth Droplet Sensor Board with Parallel Electrode Traces')">
+            <img src="assets/images/cad_iduino_water_level_sensor.jpg" alt="SolidWorks IDUINO Water Level Sensor" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-tag">SOLIDWORKS CAD · ELECTRONICS</span>
+              <h4>IDUINO Water Level Sensor</h4>
             </div>
           </div>
 
@@ -4062,8 +4102,8 @@ function initGalleryFilter() {
       const filter = btn.getAttribute('data-filter');
       
       galleryItems.forEach(item => {
-        const itemCat = item.getAttribute('data-category');
-        if (filter === 'all' || itemCat === filter) {
+        const itemCat = item.getAttribute('data-category') || '';
+        if (filter === 'all' || itemCat === filter || itemCat.split(/\s+/).includes(filter)) {
           item.style.display = 'block';
         } else {
           item.style.display = 'none';
